@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glens – Partíspil á íslensku</title>
+<meta name="description" content="Partíspil, Svikarinn, Hver er maðurinn, Bátur, Kappreiðar og fleiri hópleikir á íslensku. Einn sími, allur hópurinn.">
+<meta property="og:title" content="Glens – Partíspil á íslensku">
+<meta property="og:description" content="Hópleikir á íslensku fyrir vinahópinn. Einn sími, allur hópurinn.">
+<meta property="og:image" content="https://fannberg1202.github.io/glens-site/saekja/glens-icon.png">
+<link rel="apple-touch-icon" href="glens-icon.png">
+<style>
+  :root { --bg:#141418; --panel:#1E1F26; --fg:#F4F2EE; --muted:#A3A3AC; --ember:#F26B3A; --ink:#16171C; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font:17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", system-ui, sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  main { width:100%; max-width:420px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  img.icon { width:120px; height:120px; border-radius:28px; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  h1 { margin:6px 0 0; font-size:2.4rem; letter-spacing:-.03em; line-height:1; }
+  .lead { margin:0; font-size:1.2rem; font-weight:600; }
+  .games { margin:6px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .games li { background:var(--panel); border-radius:999px; padding:6px 14px; font-size:.95rem; color:var(--fg); }
+  .games li::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; vertical-align:1px; background:var(--c); }
+  a.store { margin-top:14px; display:block; width:100%; background:var(--ember); color:var(--ink); text-decoration:none; font-weight:800; font-size:1.2rem;
+    padding:18px 22px; border-radius:18px; box-shadow:0 14px 30px rgba(242,107,58,.3); }
+  a.store:active { transform:scale(.98); }
+  a.store:focus-visible { outline:3px solid var(--fg); outline-offset:3px; }
+  .small { margin:0; font-size:.9rem; color:var(--muted); }
+  footer { margin-top:18px; font-size:.85rem; color:var(--muted); }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="glens-icon.png" alt="Glens">
+  <h1>Glens</h1>
+  <p class="lead">Hópleikir á íslensku fyrir vinahópinn. Einn sími, allur hópurinn.</p>
+  <ul class="games" aria-label="Leikirnir">
+    <li style="--c:#F26B3A">Partíspil</li>
+    <li style="--c:#2BB3A8">Aldrei hef ég</li>
+    <li style="--c:#8E7CF0">Líklegast til</li>
+    <li style="--c:#F2C14E">Svikarinn</li>
+    <li style="--c:#4CB86A">Hver er maðurinn</li>
+    <li style="--c:#4A8FE7">Bátur</li>
+    <li style="--c:#EE7A95">Kappreiðar</li>
+  </ul>
+  <a class="store" href="https://apps.apple.com/app/apple-store/id6827325821?pt=129685848&amp;ct=meta_blokast&amp;mt=8">Sæktu Glens í App Store</a>
+  <p class="small">Fyrir iPhone. Engar auglýsingar og engin áskrift.</p>
+  <footer><a href="../privacy.html">Persónuvernd</a></footer>
+</main>
+</body>
+</html>
