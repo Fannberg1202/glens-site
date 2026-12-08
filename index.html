@@ -88,19 +88,36 @@ img { max-width: 100%; display: block; }
 .face { width: 86px; height: 86px; border-radius: 50%; background: rgba(255,255,255,.3); display: grid; place-items: center; }
 .face img { height: 62px; }
 .card .text { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(19px, 2vw, 23px); font-weight: 800; line-height: 1.22; text-wrap: balance; }
+.card .text > span { display: block; }
 .card .text b { font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .card .rule { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); text-align: center; text-wrap: balance; line-height: 1.3; }
 
+/* Sideways: characters on the left, the text on the right, as in the app */
+.phone.land { width: min(100%, 560px); aspect-ratio: 16.5 / 9; border-radius: 46px; }
+.phone.land .screen { border-radius: 36px; }
+.phone.land .notch { top: 50%; left: 10px; translate: 0 -50%; width: 24px; height: 84px; }
+.phone.land .card { padding: 16px 22px 14px 46px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; gap: 8px 20px; }
+.phone.land .card .row { grid-column: 1 / -1; }
+.phone.land .card .faces { flex-direction: column; min-height: 0; gap: 8px; }
+.phone.land .face { width: 76px; height: 76px; } .phone.land .face img { height: 54px; }
+.phone.land .card .text { text-align: left; justify-content: flex-start; font-size: clamp(18px, 2vw, 22px); }
+.phone.land .card .rule { grid-column: 1 / -1; }
+.phone.turning { animation: turning .5s cubic-bezier(.16,1,.3,1); }
+@keyframes turning { from { transform: rotate(-90deg) scale(.7); opacity: .3; } }
+.phonebar { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.hint { font-size: 15px; font-weight: 800; color: var(--muted); }
+.turnbtn { border: 0; border-radius: 999px; background: var(--raised); color: var(--fg); padding: 8px 14px 8px 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.turnbtn svg { width: 18px; height: 18px; }
+
 .ring { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; max-width: 460px; }
-.seatbtn { border: 0; background: none; padding: 0; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: default; }
+.seatbtn { width: 70px; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: .45; transition: opacity .25s ease; }
 .seatbtn .av { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); transition: transform .35s cubic-bezier(.16,1,.3,1), background .2s ease; }
 .seatbtn .av img { height: 44px; }
 .seatbtn .nm { font-size: 13px; font-weight: 800; color: var(--muted); max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.seatbtn.named .av { transform: translateY(-8px); }
-.seatbtn.turn .nm { color: var(--fg); }
-.seatbtn.turn .av { box-shadow: 0 0 0 3px var(--fg); }
-.turnline { font-size: 15px; font-weight: 800; color: var(--muted); min-height: 24px; text-align: center; }
-.turnline b { color: var(--fg); }
+.seatbtn.lit { opacity: 1; }
+.seatbtn.lit .av { transform: translateY(-8px); }
+.seatbtn.lit .nm { color: var(--fg); }
+.ring.all .seatbtn { opacity: 1; }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; }
 .chip { border: 0; border-radius: 999px; background: var(--raised); color: var(--muted); padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--teal); color: var(--ink); }
@@ -232,6 +249,15 @@ footer a:hover { color: var(--fg); }
   .tab { min-height: 82px; } .tab img { height: 70px; } .tab .tn { font-size: 17px; }
   .imp { grid-template-columns: repeat(2, 1fr); }
   .phone { width: min(100%, 300px); }
+  .phone.land { width: 100%; border-radius: 34px; padding: 8px; }
+  .phone.land .screen { border-radius: 28px; padding: 8px; }
+  .phone.land .notch { width: 16px; height: 60px; left: 6px; }
+  .phone.land .card { border-radius: 22px; padding: 10px 14px 8px 30px; gap: 4px 12px; }
+  .phone.land .face { width: 46px; height: 46px; } .phone.land .face img { height: 34px; }
+  .phone.land .card .faces { gap: 4px; }
+  .phone.land .card .text { font-size: 15px; }
+  .phone.land .card .rule { display: none; }
+  .phone.land .pill { font-size: 10px; padding: 3px 8px; } .phone.land .card .game { font-size: 11px; }
   .seatbtn { width: 62px; } .seatbtn .av { width: 50px; height: 50px; } .seatbtn .av img { height: 38px; }
   .pc { width: 62px; height: 88px; } .pc .m { font-size: 24px; }
   .lane { height: 54px; } .lane .pc { width: 30px; height: 42px; top: 6px; }
@@ -276,7 +302,7 @@ footer a:hover { color: var(--fg); }
     </div>
 
     <div class="table">
-      <button class="phone" id="phone" type="button" aria-label="Pass the phone">
+      <button class="phone" id="phone" type="button" aria-label="Next card">
         <span class="screen">
           <span class="notch"></span>
           <span class="card" id="card">
@@ -287,8 +313,14 @@ footer a:hover { color: var(--fg); }
           </span>
         </span>
       </button>
-      <p class="turnline" id="turnline" aria-live="polite"></p>
-      <div class="ring" id="ring"></div>
+      <div class="phonebar">
+        <span class="hint" data-t="tapnext">Tap the phone for the next card</span>
+        <button class="turnbtn" type="button" id="turn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><rect x="8" y="10" width="8" height="11" rx="2"/></svg>
+          <span id="turn-label" data-t="sideways">Turn sideways</span>
+        </button>
+      </div>
+      <div class="ring" id="ring" aria-live="polite"></div>
       <div class="controls" role="group" aria-label="Game">
         <button type="button" class="chip" id="g-all" data-g="all" aria-pressed="true" data-t="all">All</button>
         <button type="button" class="chip" id="g-party" data-g="partySpil" aria-pressed="false" data-t="n_party">Party Cards</button>
@@ -381,7 +413,7 @@ footer a:hover { color: var(--fg); }
       lead: 'One phone goes round the group. Read the card, do what it says, see who takes the penalty. Try it on the phone here.',
       store: 'Download on the App Store', f1: 'Free to start', f2: '2 to 12 players', f3: 'No account',
       all: 'All', n_party: 'Party Cards', n_never: 'Never Have I Ever', n_likely: 'Most Likely To', names: 'Your group',
-      turn: n => `<b>${n}</b> has the phone. Tap it to pass it on.`,
+      tapnext: 'Tap the phone for the next card', sideways: 'Turn sideways', upright: 'Turn upright',
       rule: 'The cards say who takes a penalty. What a penalty means is up to the group.',
       arc_h: 'Try every game before the party.', arc_p: 'The card games are on the phone above. These four play here too, cut down to a minute.',
       cast_h: 'Everyone gets a character.', cast_p: 'Twelve types every friend group has. Tap one. The cards show the faces of the people they name.',
@@ -417,7 +449,7 @@ footer a:hover { color: var(--fg); }
       lead: 'Einn sími gengur hringinn. Lestu spilið, gerðu það sem það segir og sjáðu hver tekur refsingu. Prófaðu á símanum hérna.',
       store: 'Sækja í App Store', f1: 'Ókeypis að byrja', f2: '2 til 12 leikmenn', f3: 'Enginn aðgangur',
       all: 'Allt', n_party: 'Partíspil', n_never: 'Aldrei hef ég', n_likely: 'Líklegast til', names: 'Hópurinn þinn',
-      turn: n => `<b>${n}</b> er með símann. Ýttu á hann til að rétta hann áfram.`,
+      tapnext: 'Ýttu á símann til að fá næsta spil', sideways: 'Snúa á hlið', upright: 'Snúa upp',
       rule: 'Spilin segja hver tekur refsingu. Hvað ein refsing þýðir ákveður hópurinn.',
       arc_h: 'Prófaðu alla leikina fyrir partíið.', arc_p: 'Spilaleikirnir eru á símanum hér að ofan. Þessir fjórir virka líka hér, styttir í eina mínútu.',
       cast_h: 'Allir fá sinn karakter.', cast_p: 'Tólf týpur sem allir vinahópar eiga. Ýttu á einn. Spilin sýna andlit þeirra sem þau nefna.',
@@ -479,7 +511,6 @@ footer a:hover { color: var(--fg); }
     return list.length >= 2 ? list : T[lang].defaultNames.split(', ');
   };
   let filter = 'all';
-  let turn = 0;
   let current = {g: 'partySpil', c: CARDS.partySpil[1], people: {}};
   const recent = [];
   const pick = () => {
@@ -491,37 +522,29 @@ footer a:hover { color: var(--fg); }
     }
     return {g: games[0], c: CARDS[games[0]][0], people: {}};
   };
-  // Fill the tokens with names from the group; the reader is {{PLAYER}} when there is one.
+  // Fill the tokens with different names from the group; a name stays on its token until the group changes.
   const fill = () => {
     const list = names();
-    const reader = list[turn % list.length];
-    const others = shuffle(list.filter(n => n !== reader));
+    const pool = shuffle(list);
     const p = current.people;
     const used = [];
     const html = esc(current.c[lang] || current.c.en).replace(/\{\{(PLAYER1|PLAYER2|PLAYER|LEFT_PLAYER|RIGHT_PLAYER)\}\}/g, (m, tok) => {
-      if (!p[tok] || !list.includes(p[tok])) {
-        if (tok === 'PLAYER' || tok === 'PLAYER1') p[tok] = reader;
-        else if (tok === 'LEFT_PLAYER') p[tok] = list[(turn + 1) % list.length];
-        else if (tok === 'RIGHT_PLAYER') p[tok] = list[(turn - 1 + list.length) % list.length];
-        else p[tok] = others.find(n => !Object.values(p).includes(n)) || others[0];
-      }
+      if (!p[tok] || !list.includes(p[tok])) p[tok] = pool.find(n => !Object.values(p).includes(n)) || pool[0];
       if (!used.includes(p[tok])) used.push(p[tok]);
       return `<b>${esc(p[tok])}</b>`;
     }).replace(/\{\{ALL\}\}/g, lang === 'is' ? 'Allir' : 'Everyone');
     return {html, used};
   };
+  // The group under the phone: whoever the card names lights up in the card's colour; a card for everyone lights all.
   const drawRing = used => {
     const list = names();
+    const everyone = used.length === 0;
+    $('ring').className = 'ring' + (everyone ? ' all' : '');
     $('ring').innerHTML = list.map((n, i) => {
-      const cls = ['seatbtn', i === turn % list.length ? 'turn' : '', used.includes(n) ? 'named' : ''].join(' ');
-      const bg = used.includes(n) ? GAME[current.g].color : 'var(--raised)';
-      return `<span class="${cls}"><span class="av" style="background:${bg}"><img src="${av(SEAT_AV[i % 12])}" alt=""></span><span class="nm">${esc(n)}</span></span>`;
+      const lit = used.includes(n);
+      const bg = lit ? GAME[current.g].color : 'var(--raised)';
+      return `<span class="seatbtn ${lit ? 'lit' : ''}"><span class="av" style="background:${bg}"><img src="${av(SEAT_AV[i % 12])}" alt=""></span><span class="nm">${esc(n)}</span></span>`;
     }).join('');
-    $('turnline').innerHTML = T[lang].turn(esc(list[turn % list.length]));
-    // The phone leans towards whoever holds it.
-    const mid = (list.length - 1) / 2;
-    const k = (turn % list.length) - mid;
-    $('phone').style.transform = reduced() ? '' : `translateX(${k * 6}px) rotate(${k * 1.6}deg)`;
   };
   const renderCard = () => {
     const {html, used} = fill();
@@ -530,27 +553,35 @@ footer a:hover { color: var(--fg); }
     $('card').style.background = g.color;
     $('c-type').textContent = TYPE[lang][current.c.t] || '';
     $('c-game').textContent = g[lang];
-    $('c-text').innerHTML = html;
+    $('c-text').innerHTML = `<span>${html}</span>`;
     $('c-rule').textContent = T[lang].rule;
     $('c-faces').innerHTML = used.length
       ? used.slice(0, 2).map(n => `<span class="face"><img src="${av(SEAT_AV[list.indexOf(n) % 12])}" alt=""></span>`).join('')
       : `<span class="face"><img src="${av(g.av)}" alt=""></span>`;
     drawRing(used);
   };
-  const nextCard = (advance = true) => {
-    if (advance) turn = (turn + 1) % names().length;
+  const nextCard = () => {
     current = pick();
     renderCard();
     const card = $('card');
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
   };
-  $('phone').addEventListener('click', () => nextCard(true));
+  $('phone').addEventListener('click', nextCard);
   document.querySelectorAll('.controls .chip').forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.g;
     document.querySelectorAll('.controls .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    nextCard(false);
+    nextCard();
   }));
-  namesInput.addEventListener('input', () => { turn = turn % names().length; renderCard(); if (tab === 'imp') drawPanel(); });
+  // Turn the phone sideways and back, as on a table or a TV.
+  const setTurnLabel = () => { $('turn-label').textContent = $('phone').classList.contains('land') ? T[lang].upright : T[lang].sideways; };
+  $('turn').addEventListener('click', () => {
+    const phone = $('phone');
+    const land = phone.classList.toggle('land');
+    $('turn').setAttribute('aria-pressed', String(land));
+    phone.classList.remove('turning'); void phone.offsetWidth; phone.classList.add('turning');
+    setTurnLabel();
+  });
+  namesInput.addEventListener('input', () => { renderCard(); if (tab === 'imp') drawPanel(); });
 
   // ================= Arcade =================
   const TABS = [
@@ -626,7 +657,7 @@ footer a:hover { color: var(--fg); }
     panel.innerHTML = `${intro('who_t', 'who_how')}<div class="stage">
       <span class="clock" id="clock">0:${String(who.left).padStart(2, '0')}</span>
       <div class="forehead"><div class="fphone"><div class="s" id="fs"><span class="n">${esc(who.running || who.done ? n : '?')}</span><span class="r">${esc(who.running || who.done ? r : '')}</span></div></div>
-        <img src="${av(SEAT_AV[turn % 12])}" alt=""></div>
+        <img src="${av(6)}" alt=""></div>
       <p class="status" id="wstatus">${esc(status)}</p>
       <div class="btnrow">${who.running
         ? `<button class="btn btn-dark" type="button" id="w-ok">${esc(T[lang].ok)}</button><button class="btn btn-line" type="button" id="w-pass">${esc(T[lang].pass)}</button>`
@@ -795,7 +826,7 @@ footer a:hover { color: var(--fg); }
     const v = namesInput.value.trim();
     if (v === T.en.defaultNames || v === T.is.defaultNames) namesInput.value = T[lang].defaultNames;
     current.people = {};
-    renderCard(); drawCaption(); drawTabs(); drawPanel();
+    renderCard(); drawCaption(); drawTabs(); drawPanel(); setTurnLabel();
   };
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang;
