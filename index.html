@@ -8,16 +8,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Party Cards, The Impostor, Who Am I, Never Have I Ever, Most Likely To, The Boat and Horse Race. One phone, the whole group.">
 <meta property="og:title" content="Glens – party games for the people in the room">
-<meta property="og:description" content="Seven group games on one phone. Free to start.">
-<meta property="og:image" content="assets/icon.png">
+<meta property="og:description" content="Seven group games on one phone. Try them all here.">
+<meta property="og:image" content="https://glensgames.com/assets/icon.png">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Layout: the app's own world. One dark room, the games as solid tiles, the twelve characters as the cast.
-   Single dark theme on purpose (the app is dark only). */
+/* Layout: the page is a game night. The phone in the hero is passed round your group; below it every game can be
+   tried in its own solid colour, like the tiles on the app's home screen. Dark only on purpose (the app is dark only). */
 :root {
   --bg: #141418;
   --raised: #1E1F26;
@@ -25,27 +25,28 @@
   --fg: #F4F2EE;
   --muted: #A3A3AC;
   --ink: #16171C;
+  --ink-soft: rgba(22, 23, 28, .68);
   --ember: #F26B3A;
   --teal: #2BB3A8;
   --t-party: #F26B3A; --t-never: #2BB3A8; --t-likely: #8E7CF0; --t-impostor: #F2C14E;
   --t-who: #4CB86A; --t-boat: #4A8FE7; --t-race: #EE7A95;
+  --red: #D8403B;
   --font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
-  --r-tile: 28px;
-  --wrap: 1120px;
+  --wrap: 1140px;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 500 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 600 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; text-wrap: balance; font-weight: 900; }
 p { margin: 0; }
 a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 10px; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 12px; }
 img { max-width: 100%; display: block; }
 
-/* Header */
+/* ---------- Header ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 24px; letter-spacing: -0.03em; text-decoration: none; }
 .brand img { width: 38px; height: 38px; border-radius: 10px; }
@@ -53,148 +54,189 @@ img { max-width: 100%; display: block; }
 .lang { display: flex; background: var(--raised); border-radius: 999px; padding: 4px; }
 .lang button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 14px; color: var(--muted); cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--fg); color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .15s ease; }
-.btn:active { transform: scale(.97); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; font-weight: 900; text-decoration: none; cursor: pointer; transition: transform .15s ease; }
+.btn:active { transform: scale(.96); }
 .btn-ember { background: var(--ember); color: var(--ink); padding: 16px 26px; font-size: 18px; }
 .btn-small { padding: 9px 16px; font-size: 15px; }
-.btn-ghost { background: var(--raised); color: var(--fg); padding: 12px 20px; font-size: 16px; }
+.btn-dark { background: var(--ink); color: var(--fg); padding: 13px 22px; font-size: 16px; }
+.btn-line { background: rgba(255,255,255,.35); color: var(--ink); padding: 13px 22px; font-size: 16px; }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.btn[disabled] { opacity: .45; cursor: default; }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-block: 40px 72px; }
+/* ---------- Hero: the phone that goes round ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-block: 36px 80px; }
 .hero > * { min-width: 0; }
-.hero h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: .98; font-weight: 900; }
+.hero h1 { font-size: clamp(46px, 6.6vw, 86px); line-height: .95; }
 .hero h1 em { font-style: normal; color: var(--ember); }
-.hero .lead { font-size: 20px; color: var(--muted); margin-top: 22px; max-width: 30ch; }
-.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: var(--muted); font-size: 15px; font-weight: 600; padding: 0; list-style: none; }
+.hero .lead { font-size: 20px; color: var(--muted); margin-top: 22px; max-width: 31ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 30px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; font-weight: 700; }
 .facts li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); margin-right: 8px; vertical-align: 2px; }
 
-/* The deck */
-.deck-area { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.deck { position: relative; width: min(100%, 420px); aspect-ratio: 5 / 6; cursor: pointer; border: 0; background: none; padding: 0; text-align: left; font: inherit; }
-.deck .under { position: absolute; inset: 0; border-radius: 36px; }
-.deck .under.u1 { transform: rotate(-5deg) translate(-10px, 8px); }
-.deck .under.u2 { transform: rotate(4deg) translate(12px, 4px); }
-.card { position: absolute; inset: 0; border-radius: 36px; color: var(--ink); padding: 26px 26px 20px; display: flex; flex-direction: column; gap: 14px;
-  box-shadow: 0 30px 70px rgba(0,0,0,.45); transform-origin: 50% 110%; }
-.card.out { animation: out .3s ease-in forwards; }
-.card.in { animation: in .42s cubic-bezier(.16,1,.3,1); }
-@keyframes out { to { transform: translate(60%, -8%) rotate(18deg); opacity: 0; } }
-@keyframes in { from { transform: translateY(14px) scale(.96); opacity: .4; } }
-.card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.pill { font-size: 13px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; background: rgba(22,23,28,.1); color: rgba(22,23,28,.75); border-radius: 999px; padding: 6px 12px; }
-.card .game { font-size: 14px; font-weight: 800; color: rgba(22,23,28,.6); }
-.card .faces { display: flex; justify-content: center; gap: 14px; min-height: 104px; align-items: center; }
-.face { width: 104px; height: 104px; border-radius: 50%; background: rgba(255,255,255,.3); display: grid; place-items: center; }
-.face img { height: 76px; }
-.card .text { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(21px, 2.3vw, 27px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.card .text b { font-weight: 900; }
-.card .rule { font-size: 13px; font-weight: 700; color: rgba(22,23,28,.6); text-align: center; text-wrap: balance; }
-.deck-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 420px); }
+.table { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.phone { width: min(100%, 330px); aspect-ratio: 9 / 16.5; background: #0B0B0E; border-radius: 50px; padding: 11px; border: 0; cursor: pointer;
+  box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 2px #26262c; transition: transform .55s cubic-bezier(.16,1,.3,1); text-align: left; }
+.screen { width: 100%; height: 100%; border-radius: 40px; background: var(--bg); padding: 12px; display: flex; overflow: hidden; position: relative; }
+.screen .notch { position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 90px; height: 24px; border-radius: 99px; background: #0B0B0E; z-index: 2; }
+.card { flex: 1; border-radius: 30px; color: var(--ink); padding: 44px 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card.swap { animation: swap .45s cubic-bezier(.16,1,.3,1); }
+@keyframes swap { from { transform: translateX(26px) rotate(3deg); opacity: 0; } }
+.card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pill { font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; background: rgba(22,23,28,.1); color: rgba(22,23,28,.75); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+.card .game { font-size: 13px; font-weight: 800; color: var(--ink-soft); text-align: right; }
+.card .faces { display: flex; justify-content: center; gap: 10px; min-height: 86px; align-items: center; }
+.face { width: 86px; height: 86px; border-radius: 50%; background: rgba(255,255,255,.3); display: grid; place-items: center; }
+.face img { height: 62px; }
+.card .text { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(19px, 2vw, 23px); font-weight: 800; line-height: 1.22; text-wrap: balance; }
+.card .text b { font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.card .rule { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); text-align: center; text-wrap: balance; line-height: 1.3; }
+
+.ring { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; max-width: 460px; }
+.seatbtn { border: 0; background: none; padding: 0; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: default; }
+.seatbtn .av { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); transition: transform .35s cubic-bezier(.16,1,.3,1), background .2s ease; }
+.seatbtn .av img { height: 44px; }
+.seatbtn .nm { font-size: 13px; font-weight: 800; color: var(--muted); max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seatbtn.named .av { transform: translateY(-8px); }
+.seatbtn.turn .nm { color: var(--fg); }
+.seatbtn.turn .av { box-shadow: 0 0 0 3px var(--fg); }
+.turnline { font-size: 15px; font-weight: 800; color: var(--muted); min-height: 24px; text-align: center; }
+.turnline b { color: var(--fg); }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; }
 .chip { border: 0; border-radius: 999px; background: var(--raised); color: var(--muted); padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--teal); color: var(--ink); }
-.names { width: min(100%, 420px); display: flex; flex-direction: column; gap: 6px; }
-.names label { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.names input { width: 100%; border: 2px solid var(--line); background: var(--raised); color: var(--fg); border-radius: 16px; padding: 12px 14px; font: 700 17px var(--font); }
+.names { width: min(100%, 460px); display: flex; flex-direction: column; gap: 6px; }
+.names label { font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.names input { width: 100%; border: 2px solid var(--line); background: var(--raised); color: var(--fg); border-radius: 16px; padding: 12px 14px; font: 800 17px var(--font); }
 .names input:focus { border-color: var(--teal); outline: none; }
-.tap-hint { font-size: 14px; font-weight: 700; color: var(--muted); }
 
-/* Sections */
-section { padding-block: 72px; }
-.sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; max-width: 640px; }
-.sec-head h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 900; line-height: 1.02; }
+/* ---------- Section heads ---------- */
+section { padding-block: 76px; }
+.sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 34px; max-width: 680px; }
+.sec-head h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1; }
 .sec-head p { color: var(--muted); font-size: 19px; }
 
-/* Cast */
+/* ---------- Arcade ---------- */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.tab { position: relative; border: 0; border-radius: 24px; background: var(--raised); color: var(--fg); padding: 16px 16px 14px; min-height: 96px; text-align: left; cursor: pointer;
+  overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.tab:hover { transform: translateY(-2px); }
+.tab .tn { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; max-width: 70%; position: relative; z-index: 1; }
+.tab img { position: absolute; right: -4px; bottom: -10px; height: 84px; opacity: .9; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"] img { transform: translateY(-6px) rotate(-5deg); opacity: 1; }
+.panel { border-radius: 36px; color: var(--ink); padding: clamp(22px, 4vw, 44px); min-height: 440px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 32px; align-items: center; }
+.panel > * { min-width: 0; }
+.panel h3 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1; }
+.panel .how { margin-top: 12px; font-size: 17px; font-weight: 700; color: var(--ink-soft); max-width: 36ch; }
+.panel .stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.status { font-size: 17px; font-weight: 900; text-align: center; min-height: 26px; text-wrap: balance; }
+.btnrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* Impostor */
+.imp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+.iseat { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.iseat .av { width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.35); display: grid; place-items: center; }
+.iseat .av img { height: 50px; }
+.iseat .nm { font-weight: 900; font-size: 15px; }
+.secret { width: 100%; aspect-ratio: 3 / 4; border: 0; border-radius: 18px; background: var(--ink); color: var(--fg); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; text-align: center; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.secret .q { font-size: 30px; font-weight: 900; color: var(--t-impostor); }
+.secret .small { font-size: 12px; font-weight: 800; opacity: .7; line-height: 1.2; }
+.secret .big { font-size: clamp(15px, 1.6vw, 19px); font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+.secret.open { background: #fff; color: var(--ink); transform: translateY(-4px); }
+.secret.open.is-imp { background: var(--ink); color: var(--fg); }
+
+/* Who am I */
+.forehead { position: relative; display: flex; flex-direction: column; align-items: center; }
+.fphone { background: #0B0B0E; border-radius: 22px; padding: 7px; width: 260px; max-width: 100%; box-shadow: 0 18px 40px rgba(0,0,0,.35); position: relative; z-index: 1; margin-bottom: -16px; }
+.fphone .s { background: var(--t-who); border-radius: 16px; min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 14px; text-align: center; }
+.fphone .n { font-size: 24px; font-weight: 900; line-height: 1.05; }
+.fphone .r { font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-top: 4px; }
+.fphone .s.flash-ok { background: #fff; }
+.fphone .s.flash-pass { background: var(--ink); color: var(--fg); }
+.forehead > img { height: 170px; }
+.clock { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; background: rgba(22,23,28,.12); border-radius: 999px; padding: 6px 14px; }
+
+/* Playing cards (Boat, Race) */
+.pc { width: 74px; height: 104px; border-radius: 12px; background: #fff; color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 7px 8px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25); font-weight: 900; line-height: 1; flex: none; }
+.pc .c { font-size: 20px; }
+.pc .m { font-size: 30px; align-self: center; }
+.pc.red { color: var(--red); }
+.pc.back { background: var(--ink); color: var(--t-boat); align-items: center; justify-content: center; font-size: 26px; }
+.pc.flip { animation: flip .4s cubic-bezier(.16,1,.3,1); }
+@keyframes flip { from { transform: rotateY(90deg); } }
+.boatrow { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.slot .lbl { font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.slot .mark { font-size: 13px; font-weight: 900; height: 18px; }
+.tally { font-size: 15px; font-weight: 900; background: rgba(22,23,28,.12); border-radius: 999px; padding: 6px 14px; }
+
+/* Horse race */
+.track { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.lane { position: relative; height: 62px; border-radius: 14px; background: rgba(22,23,28,.12); display: grid; grid-template-columns: repeat(8, 1fr); }
+.lane i { border-right: 2px dashed rgba(22,23,28,.14); }
+.lane i:last-child { border-right: 0; background: repeating-linear-gradient(45deg, rgba(22,23,28,.18) 0 6px, transparent 6px 12px); border-radius: 0 14px 14px 0; }
+.lane .pc { position: absolute; top: 6px; left: 6px; width: 36px; height: 50px; border-radius: 7px; padding: 4px; font-size: 13px; transition: left .35s cubic-bezier(.16,1,.3,1); }
+.lane .pc .m { font-size: 18px; }
+.lane.mine { box-shadow: inset 0 0 0 3px var(--ink); }
+.picks { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pick { border: 0; border-radius: 14px; background: rgba(255,255,255,.4); color: var(--ink); width: 54px; height: 54px; font-size: 26px; font-weight: 900; cursor: pointer; }
+.pick.red { color: var(--red); }
+.pick[aria-pressed="true"] { background: var(--ink); }
+.pick[aria-pressed="true"].red { color: #FF6B63; }
+.pick[aria-pressed="true"]:not(.red) { color: var(--fg); }
+.drawn { display: flex; align-items: center; gap: 12px; min-height: 104px; }
+
+/* ---------- Cast ---------- */
 .cast { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; border-bottom: 3px solid var(--line); }
 .cast button { border: 0; background: none; padding: 0 0 4px; cursor: pointer; display: flex; justify-content: center; min-width: 0; }
 .cast img { width: 100%; max-width: 96px; transition: transform .25s cubic-bezier(.16,1,.3,1); transform-origin: 50% 100%; }
 .cast button:hover img, .cast button[aria-pressed="true"] img { transform: translateY(-14px) rotate(-3deg); }
 .cast button.hop img { animation: hop .5s cubic-bezier(.16,1,.3,1); }
 @keyframes hop { 40% { transform: translateY(-30px) rotate(4deg); } }
-.cast-caption { margin-top: 18px; min-height: 30px; font-size: 20px; font-weight: 800; }
-.cast-caption span { color: var(--muted); font-weight: 600; }
+.cast-caption { margin-top: 18px; min-height: 30px; font-size: 21px; font-weight: 900; }
+.cast-caption span { color: var(--muted); font-weight: 700; }
 
-/* Game tiles */
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.tile { position: relative; border: 0; border-radius: var(--r-tile); color: var(--ink); text-align: left; padding: 22px 20px; min-height: 250px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow: hidden; transition: transform .2s ease; min-width: 0; }
-.tile:hover { transform: translateY(-3px); }
-.tile:active { transform: scale(.98); }
-.tile h3 { font-size: 24px; font-weight: 900; line-height: 1.05; }
-.tile .sub { font-size: 15px; font-weight: 700; color: rgba(22,23,28,.7); max-width: 17ch; }
-.tile .tag { margin-top: auto; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; background: rgba(22,23,28,.12); border-radius: 999px; padding: 5px 10px; }
-.tile .who { position: absolute; right: -6px; bottom: -8px; height: 128px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-.tile:hover .who { transform: translateY(-6px) rotate(-4deg); }
-.tile .back { position: absolute; inset: 0; padding: 22px 20px; background: inherit; display: flex; flex-direction: column; justify-content: center; gap: 10px;
-  opacity: 0; transform: translateY(12px); transition: opacity .2s ease, transform .3s cubic-bezier(.16,1,.3,1); pointer-events: none; }
-.tile[aria-pressed="true"] .back { opacity: 1; transform: none; }
-.tile .back .k { font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: rgba(22,23,28,.6); }
-.tile .back .v { font-size: 21px; font-weight: 800; line-height: 1.22; text-wrap: balance; }
-.tile.mixed { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 3px var(--line); }
-.tile.mixed .sub, .tile.mixed .back .k { color: var(--muted); }
-.tile.mixed .tag { background: var(--raised); }
-.squares { display: flex; gap: 6px; margin-bottom: 8px; }
-.squares i { width: 22px; height: 22px; border-radius: 6px; display: block; }
-
-/* Impostor */
-.imp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.seat { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
-.seat .avatar { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; }
-.seat .avatar img { height: 68px; }
-.seat .nm { font-weight: 800; }
-.secret { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 24px; background: var(--raised); color: var(--muted); cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; font-weight: 800; text-align: center; transition: background .2s ease; }
-.secret.open { background: var(--t-impostor); color: var(--ink); }
-.secret.open.is-imp { background: var(--fg); }
-.secret .big { font-size: 24px; font-weight: 900; line-height: 1.1; }
-.secret .small { font-size: 14px; font-weight: 700; opacity: .75; }
-.imp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; color: var(--muted); font-weight: 700; }
-
-/* How it plays */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
-.steps li { background: var(--raised); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 8px; counter-increment: s; }
+/* ---------- How + facts ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
+.steps li { background: var(--raised); border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 8px; counter-increment: s; }
 .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: var(--fg); color: var(--ink); display: grid; place-items: center; font-weight: 900; font-size: 20px; margin-bottom: 6px; }
-.steps h3 { font-size: 22px; font-weight: 900; }
+.steps h3 { font-size: 22px; }
 .steps p { color: var(--muted); }
 .plain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
 .plain li { border-top: 3px solid var(--line); padding-top: 14px; }
 .plain b { display: block; font-size: 18px; font-weight: 900; }
-.plain span { color: var(--muted); font-size: 15px; font-weight: 600; }
+.plain span { color: var(--muted); font-size: 15px; }
 
-/* Closing */
 .closing { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; padding-block: 88px 56px; }
-.closing h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 900; line-height: 1; }
-.closing .lineup { display: flex; justify-content: center; align-items: end; margin-bottom: -6px; }
-.closing .lineup img { width: 84px; margin: 0 -8px; }
-footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.closing h2 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1; }
+.lineup { display: flex; justify-content: center; align-items: end; margin-bottom: -6px; }
+.lineup img { width: 84px; margin: 0 -8px; }
+footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 15px; font-weight: 700; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--fg); }
 
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 16px; }
-  .tiles { grid-template-columns: repeat(2, 1fr); }
-  .imp { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 12px; }
+  .panel { grid-template-columns: 1fr; gap: 22px; }
   .steps { grid-template-columns: 1fr; }
   .plain { grid-template-columns: repeat(2, 1fr); }
   .cast { grid-template-columns: repeat(6, 1fr); row-gap: 6px; }
 }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .top .btn-small { display: none; }
-  .tiles { gap: 12px; }
-  .tile { min-height: 210px; padding: 18px 16px; }
-  .tile h3 { font-size: 20px; }
-  .tile .who { height: 92px; }
-  .tile .sub { font-size: 14px; }
-  .tile .back { padding: 18px 16px; }
-  .tile .back .v { font-size: 17px; }
-  .card { padding: 20px 18px 16px; }
-  .face { width: 84px; height: 84px; } .face img { height: 62px; }
-  section { padding-block: 56px; }
-  .closing .lineup img { width: 56px; }
+  .tabs { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tab { min-height: 82px; } .tab img { height: 70px; } .tab .tn { font-size: 17px; }
+  .imp { grid-template-columns: repeat(2, 1fr); }
+  .phone { width: min(100%, 300px); }
+  .seatbtn { width: 62px; } .seatbtn .av { width: 50px; height: 50px; } .seatbtn .av img { height: 38px; }
+  .pc { width: 62px; height: 88px; } .pc .m { font-size: 24px; }
+  .lane { height: 54px; } .lane .pc { width: 30px; height: 42px; top: 6px; }
+  section { padding-block: 58px; }
+  .lineup img { width: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -215,10 +257,11 @@ footer a:hover { color: var(--fg); }
 </header>
 
 <main id="top">
+  <!-- Hero -->
   <div class="wrap hero">
     <div>
       <h1 data-t="h1">Party games for the people <em>in the room.</em></h1>
-      <p class="lead" data-t="lead">Seven group games on one phone. Pass it round, read the card, find out who takes the penalty.</p>
+      <p class="lead" data-t="lead">One phone goes round the group. Read the card, do what it says, see who takes the penalty. Try it on the phone here.</p>
       <div class="cta">
         <a class="btn btn-ember store" href="#">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>
@@ -232,19 +275,21 @@ footer a:hover { color: var(--fg); }
       </ul>
     </div>
 
-    <div class="deck-area">
-      <button class="deck" id="deck" type="button" aria-live="polite" aria-label="Draw the next card">
-        <span class="under u1" id="u1"></span>
-        <span class="under u2" id="u2"></span>
-        <span class="card in" id="card">
-          <span class="row"><span class="pill" id="c-type">Vote</span><span class="game" id="c-game">Party Cards</span></span>
-          <span class="faces" id="c-faces"></span>
-          <span class="text" id="c-text">Who takes longest to say goodbye when it's time to go home? Most votes takes a penalty.</span>
-          <span class="rule" id="c-rule">The cards say who takes a penalty. What a penalty means is up to the group.</span>
+    <div class="table">
+      <button class="phone" id="phone" type="button" aria-label="Pass the phone">
+        <span class="screen">
+          <span class="notch"></span>
+          <span class="card" id="card">
+            <span class="row"><span class="pill" id="c-type"></span><span class="game" id="c-game"></span></span>
+            <span class="faces" id="c-faces"></span>
+            <span class="text" id="c-text"></span>
+            <span class="rule" id="c-rule"></span>
+          </span>
         </span>
       </button>
-      <span class="tap-hint" data-t="tap">Tap the card for the next one</span>
-      <div class="deck-controls" role="group" aria-label="Game">
+      <p class="turnline" id="turnline" aria-live="polite"></p>
+      <div class="ring" id="ring"></div>
+      <div class="controls" role="group" aria-label="Game">
         <button type="button" class="chip" id="g-all" data-g="all" aria-pressed="true" data-t="all">All</button>
         <button type="button" class="chip" id="g-party" data-g="partySpil" aria-pressed="false" data-t="n_party">Party Cards</button>
         <button type="button" class="chip" id="g-never" data-g="aldreiHefEg" aria-pressed="false" data-t="n_never">Never Have I Ever</button>
@@ -252,51 +297,39 @@ footer a:hover { color: var(--fg); }
       </div>
       <div class="names">
         <label for="names" data-t="names">Your group</label>
-        <input id="names" type="text" value="Maya, Jonas, Sam, Ola" autocomplete="off" spellcheck="false">
+        <input id="names" type="text" value="Maya, Jonas, Sam, Ola, Kim" autocomplete="off" spellcheck="false">
       </div>
     </div>
   </div>
 
+  <!-- Arcade -->
+  <section id="games">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="arc_h">Try every game before the party.</h2>
+        <p data-t="arc_p">The card games are on the phone above. These four play here too, cut down to a minute.</p>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel" id="panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- Cast -->
   <section id="cast">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-t="cast_h">Everyone gets a character.</h2>
-        <p data-t="cast_p">Twelve types every friend group has. The cards show the faces of the people they name.</p>
+        <p data-t="cast_p">Twelve types every friend group has. Tap one. The cards show the faces of the people they name.</p>
       </div>
       <div class="cast" id="cast-row"></div>
       <p class="cast-caption" id="cast-caption" aria-live="polite"></p>
     </div>
   </section>
 
-  <section id="games">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-t="games_h">Seven games. One phone.</h2>
-        <p data-t="games_p">Tap a game to see what it plays like.</p>
-      </div>
-      <div class="tiles" id="tiles"></div>
-    </div>
-  </section>
-
-  <section id="impostor">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-t="imp_h">One of them doesn't know the word.</h2>
-        <p data-t="imp_p">That's The Impostor. Everyone looks at the phone in turn. Tap the cards to see what each player saw.</p>
-      </div>
-      <div class="imp" id="imp"></div>
-      <div class="imp-foot">
-        <button class="btn btn-ghost" type="button" id="redeal" data-t="redeal">Deal again</button>
-        <span data-t="imp_note">In the app only one person looks at a time.</span>
-      </div>
-    </div>
-  </section>
-
+  <!-- How -->
   <section id="how">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 data-t="how_h">How a night goes.</h2>
-      </div>
+      <div class="sec-head"><h2 data-t="how_h">How a night goes.</h2></div>
       <ol class="steps">
         <li><h3 data-t="s1h">Type in the names</h3><p data-t="s1p">Everyone gets a character. The app remembers your group for next time.</p></li>
         <li><h3 data-t="s2h">Pass the phone</h3><p data-t="s2p">Or lay it on the table, or put it on the TV. Every screen works sideways.</p></li>
@@ -335,49 +368,81 @@ footer a:hover { color: var(--fg); }
 (() => {
   const STORE = 'https://apps.apple.com/app/apple-store/id6827325821?pt=129685848&ct=website&mt=8';
   document.querySelectorAll('a.store').forEach(a => { a.href = STORE; a.target = '_blank'; a.rel = 'noopener'; });
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+  const av = n => `assets/avatar_${String(n).padStart(2, '0')}.png`;
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const T = {
     en: {
       get: 'Get the app', h1: 'Party games for the people <em>in the room.</em>',
-      lead: 'Seven group games on one phone. Pass it round, read the card, find out who takes the penalty.',
+      lead: 'One phone goes round the group. Read the card, do what it says, see who takes the penalty. Try it on the phone here.',
       store: 'Download on the App Store', f1: 'Free to start', f2: '2 to 12 players', f3: 'No account',
-      tap: 'Tap the card for the next one', all: 'All', n_party: 'Party Cards', n_never: 'Never Have I Ever', n_likely: 'Most Likely To',
-      names: 'Your group', cast_h: 'Everyone gets a character.',
-      cast_p: 'Twelve types every friend group has. The cards show the faces of the people they name.',
-      games_h: 'Seven games. One phone.', games_p: 'Tap a game to see what it plays like.',
-      imp_h: "One of them doesn't know the word.",
-      imp_p: "That's The Impostor. Everyone looks at the phone in turn. Tap the cards to see what each player saw.",
-      redeal: 'Deal again', imp_note: 'In the app only one person looks at a time.',
+      all: 'All', n_party: 'Party Cards', n_never: 'Never Have I Ever', n_likely: 'Most Likely To', names: 'Your group',
+      turn: n => `<b>${n}</b> has the phone. Tap it to pass it on.`,
+      rule: 'The cards say who takes a penalty. What a penalty means is up to the group.',
+      arc_h: 'Try every game before the party.', arc_p: 'The card games are on the phone above. These four play here too, cut down to a minute.',
+      cast_h: 'Everyone gets a character.', cast_p: 'Twelve types every friend group has. Tap one. The cards show the faces of the people they name.',
       how_h: 'How a night goes.', s1h: 'Type in the names', s1p: 'Everyone gets a character. The app remembers your group for next time.',
       s2h: 'Pass the phone', s2p: 'Or lay it on the table, or put it on the TV. Every screen works sideways.',
       s3h: 'Take the penalty', s3p: 'The card says who. What a penalty means is up to your group.',
       p1b: 'No account', p1s: 'Open it and play.', p2b: 'No ads', p2s: 'Not between cards, not anywhere.',
       p3b: 'Free starter packs', p3s: 'Extra packs are a one-time purchase.', p4b: 'English and Icelandic', p4s: 'Switch in Settings.',
-      close_h: 'Get the group together.', privacy: 'Privacy', contact: 'Contact',
-      rule: 'The cards say who takes a penalty. What a penalty means is up to the group.',
-      seeWord: 'Tap to look', word: 'The word', youImp: "You're the impostor", hint: 'Hint',
-      deckLabel: 'Draw the next card', defaultNames: 'Maya, Jonas, Sam, Ola',
+      close_h: 'Get the group together.', privacy: 'Privacy', contact: 'Contact', defaultNames: 'Maya, Jonas, Sam, Ola, Kim',
+      // Impostor
+      imp_t: 'The Impostor', imp_how: 'Everyone sees the secret word except one player, who only gets a hint. Go round, each says one word, then vote. Tap the cards to see what each player saw.',
+      look: 'Tap to look', word: 'The word', youImp: "You're the impostor", hint: 'Hint', redeal: 'Deal again',
+      imp_status: 'In the app the phone goes round and only one person looks at a time.',
+      // Who am I
+      who_t: 'Who Am I', who_how: 'The phone goes on your forehead. The group describes the name, you guess. Tilt down when you get it, up to pass. Here you are the group: read the name and press for them.',
+      start: 'Start a 30-second round', ok: 'Got it', pass: 'Pass', again: 'Play again',
+      who_ready: 'Ready when you are.', who_done: n => `Time. ${n} correct.`, who_score: n => `${n} correct`,
+      // Boat
+      boat_t: 'The Boat', boat_how: 'Four questions about your next four cards. Every wrong answer is one penalty. In the app a pyramid and the boat come after.',
+      q1: 'Red or black?', q2: 'Higher or lower?', q3: 'Inside or outside?', q4: 'Which suit?',
+      red: 'Red', black: 'Black', higher: 'Higher', lower: 'Lower', inside: 'Inside', outside: 'Outside',
+      right: 'Right', wrong: 'Wrong: one penalty', penalties: n => `${n} ${n === 1 ? 'penalty' : 'penalties'}`,
+      boat_done: n => n === 0 ? 'Four right. You stay out of the boat this time.' : `Done. ${n} ${n === 1 ? 'penalty' : 'penalties'} so far, and the pyramid is next.`,
+      same: 'Same rank. Redrawn, as in the app.', newround: 'New round',
+      // Race
+      race_t: 'Horse Race', race_how: 'The four aces race. Pick your horse. Every card turned moves its ace one step. The winners hand out penalties and last place takes them.',
+      pickhorse: 'Pick your horse', run: 'Start the race', race_ready: 'Pick a horse, then start.',
+      won: 'Your horse won. You hand out the penalties.', last: 'Your horse came last. You take the penalties.',
+      mid: p => `Your horse came ${p}. Nothing happens to you this time.`, place: ['1st', '2nd', '3rd', '4th'],
     },
     is: {
       get: 'Sækja appið', h1: 'Hópleikir fyrir fólkið <em>í herberginu.</em>',
-      lead: 'Sjö hópleikir í einum síma. Látið símann ganga, lesið spilið og sjáið hver tekur refsingu.',
+      lead: 'Einn sími gengur hringinn. Lestu spilið, gerðu það sem það segir og sjáðu hver tekur refsingu. Prófaðu á símanum hérna.',
       store: 'Sækja í App Store', f1: 'Ókeypis að byrja', f2: '2 til 12 leikmenn', f3: 'Enginn aðgangur',
-      tap: 'Ýttu á spilið til að fá næsta', all: 'Allt', n_party: 'Partíspil', n_never: 'Aldrei hef ég', n_likely: 'Líklegast til',
-      names: 'Hópurinn þinn', cast_h: 'Allir fá sinn karakter.',
-      cast_p: 'Tólf týpur sem allir vinahópar eiga. Spilin sýna andlit þeirra sem þau nefna.',
-      games_h: 'Sjö leikir. Einn sími.', games_p: 'Ýttu á leik til að sjá hvernig hann er.',
-      imp_h: 'Einn þeirra veit ekki orðið.',
-      imp_p: 'Það er Svikarinn. Allir líta á símann, einn í einu. Ýttu á spilin til að sjá hvað hver og einn sá.',
-      redeal: 'Gefa aftur', imp_note: 'Í appinu lítur bara einn á símann í einu.',
+      all: 'Allt', n_party: 'Partíspil', n_never: 'Aldrei hef ég', n_likely: 'Líklegast til', names: 'Hópurinn þinn',
+      turn: n => `<b>${n}</b> er með símann. Ýttu á hann til að rétta hann áfram.`,
+      rule: 'Spilin segja hver tekur refsingu. Hvað ein refsing þýðir ákveður hópurinn.',
+      arc_h: 'Prófaðu alla leikina fyrir partíið.', arc_p: 'Spilaleikirnir eru á símanum hér að ofan. Þessir fjórir virka líka hér, styttir í eina mínútu.',
+      cast_h: 'Allir fá sinn karakter.', cast_p: 'Tólf týpur sem allir vinahópar eiga. Ýttu á einn. Spilin sýna andlit þeirra sem þau nefna.',
       how_h: 'Svona gengur kvöldið.', s1h: 'Sláðu inn nöfnin', s1p: 'Allir fá karakter. Appið man hópinn til næsta skiptis.',
       s2h: 'Láttu símann ganga', s2p: 'Eða leggðu hann á borðið eða settu hann á sjónvarpið. Allir skjáir virka á hlið.',
       s3h: 'Taktu refsinguna', s3p: 'Spilið segir hver. Hvað ein refsing þýðir ákveður hópurinn.',
       p1b: 'Enginn aðgangur', p1s: 'Opnaðu og spilaðu.', p2b: 'Engar auglýsingar', p2s: 'Hvorki milli spila né annars staðar.',
       p3b: 'Ókeypis startpakkar', p3s: 'Aukapakkar eru keyptir einu sinni.', p4b: 'Íslenska og enska', p4s: 'Skipt í stillingum.',
-      close_h: 'Smalaðu hópnum saman.', privacy: 'Persónuvernd', contact: 'Samband',
-      rule: 'Spilin segja hver tekur refsingu. Hvað ein refsing þýðir ákveður hópurinn.',
-      seeWord: 'Ýttu til að kíkja', word: 'Orðið', youImp: 'Þú ert svikarinn', hint: 'Vísbending',
-      deckLabel: 'Draga næsta spil', defaultNames: 'Anna, Bjarki, Sigga, Óli',
+      close_h: 'Smalaðu hópnum saman.', privacy: 'Persónuvernd', contact: 'Samband', defaultNames: 'Anna, Bjarki, Sigga, Óli, Kata',
+      imp_t: 'Svikarinn', imp_how: 'Allir sjá leyniorðið nema einn, sem fær bara vísbendingu. Farið hringinn, hver segir eitt orð og svo er kosið. Ýttu á spilin til að sjá hvað hver og einn sá.',
+      look: 'Ýttu til að kíkja', word: 'Orðið', youImp: 'Þú ert svikarinn', hint: 'Vísbending', redeal: 'Gefa aftur',
+      imp_status: 'Í appinu gengur síminn hringinn og aðeins einn lítur á hann í einu.',
+      who_t: 'Hver er maðurinn', who_how: 'Síminn fer á ennið. Hópurinn lýsir nafninu og þú giskar. Hallaðu niður þegar þú nærð því, upp til að sleppa. Hér ert þú hópurinn: lestu nafnið og ýttu fyrir þau.',
+      start: 'Byrja 30 sekúndna umferð', ok: 'Rétt', pass: 'Sleppa', again: 'Aftur',
+      who_ready: 'Tilbúið þegar þú ert.', who_done: n => `Tíminn búinn. ${n} rétt.`, who_score: n => `${n} rétt`,
+      boat_t: 'Bátur', boat_how: 'Fjórar spurningar um næstu fjögur spil. Hvert rangt svar er ein refsing. Í appinu kemur pýramídinn og báturinn á eftir.',
+      q1: 'Rautt eða svart?', q2: 'Hærra eða lægra?', q3: 'Innan eða utan?', q4: 'Hvaða sort?',
+      red: 'Rautt', black: 'Svart', higher: 'Hærra', lower: 'Lægra', inside: 'Innan', outside: 'Utan',
+      right: 'Rétt', wrong: 'Rangt: ein refsing', penalties: n => `${n} ${n === 1 ? 'refsing' : 'refsingar'}`,
+      boat_done: n => n === 0 ? 'Allt rétt. Þú sleppur við bátinn í þetta sinn.' : `Búið. ${n} ${n === 1 ? 'refsing' : 'refsingar'} hingað til og pýramídinn er næstur.`,
+      same: 'Sama gildi. Dregið aftur, eins og í appinu.', newround: 'Ný umferð',
+      race_t: 'Kappreiðar', race_how: 'Ásarnir fjórir keppa. Veldu þér hest. Hvert spil sem snýst færir sinn ás um eitt skref. Sigurvegararnir gefa refsingar og síðasta sætið tekur þær.',
+      pickhorse: 'Veldu þér hest', run: 'Ræsa hlaupið', race_ready: 'Veldu hest og ræstu svo.',
+      won: 'Hesturinn þinn vann. Þú gefur refsingarnar.', last: 'Hesturinn þinn varð síðastur. Þú tekur refsingarnar.',
+      mid: p => `Hesturinn þinn varð í ${p} sæti. Ekkert gerist hjá þér í þetta sinn.`, place: ['1.', '2.', '3.', '4.'],
     },
   };
   const TYPE = {
@@ -388,26 +453,307 @@ footer a:hover { color: var(--fg); }
       ruleCard: 'Regla', thumbMaster: 'Hermikráka', truthOrDare: 'Sannleikur', wouldYouRather: 'Hvort frekar', youDecide: 'Þú ræður', chain: 'Hringurinn',
       rhyming: 'Hringurinn', gossip: 'Slúður', neverHaveIEver: 'Aldrei hef ég', mostLikelyTo: 'Líklegast til'},
   };
-  const FREE = {en: 'Free starter pack', is: 'Ókeypis startpakki'};
-  const GAMES = [
-    {id: 'partySpil', color: 'var(--t-party)', av: 2, en: ['Party Cards', 'Challenges, duels, rules and votes'], is: ['Partíspil', 'Áskoranir, einvígi, reglur og kosningar'], tag: FREE,
-      back: {en: ['Duel', 'Take turns naming first names that start with S. First to hesitate takes a penalty.'], is: ['Einvígi', 'Nefnið til skiptis mannanöfn sem byrja á S. Sá sem hikar fyrst tekur refsingu.']}},
-    {id: 'svikarinn', color: 'var(--t-impostor)', av: 7, en: ['The Impostor', 'Everyone gets the same word except one'], is: ['Svikarinn', 'Allir fá sama orðið nema einn'], tag: FREE,
-      back: {en: ['What the impostor sees', 'Hint: passport'], is: ['Það sem svikarinn sér', 'Vísbending: vegabréf']}},
-    {id: 'hverErMadurinn', color: 'var(--t-who)', av: 6, en: ['Who Am I', 'Phone on your forehead, the others describe the name'], is: ['Hver er maðurinn', 'Síminn á ennið, hinir lýsa nafninu'], tag: FREE,
-      back: {en: ['On your forehead', 'Sherlock Holmes. Tilt down when you get it, up to pass.'], is: ['Á enninu', 'Sherlock Holmes. Hallaðu niður þegar þú nærð því, upp til að sleppa.']}},
-    {id: 'aldreiHefEg', color: 'var(--t-never)', av: 4, en: ['Never Have I Ever', "Who's done what?"], is: ['Aldrei hef ég', 'Hver hefur gert hvað?'], tag: FREE,
-      back: {en: ['Card', 'Never have I ever accidentally left the house in my slippers.'], is: ['Spil', 'Aldrei hef ég óvart farið út úr húsi á inniskónum.']}},
-    {id: 'liklegastTil', color: 'var(--t-likely)', av: 5, en: ['Most Likely To', 'Who in the group fits best?'], is: ['Líklegast til', 'Hver í hópnum passar best?'], tag: FREE,
-      back: {en: ['On three, everyone points', 'Who is most likely to get lost in IKEA?'], is: ['Allir benda á þremur', 'Hver myndi líklegast villast í IKEA?']}},
-    {id: 'batur', color: 'var(--t-boat)', av: 8, en: ['The Boat', 'A card game with a deck, a pyramid and a boat'], is: ['Bátur', 'Spilaleikur með stokk, pýramída og bát'], tag: {en: 'Free', is: 'Ókeypis'},
-      back: {en: ['First question', 'Red or black? Wrong is one penalty. Most cards at the end rides the boat.'], is: ['Fyrsta spurning', 'Rautt eða svart? Rangt er ein refsing. Sá sem á flest spil endar í bátnum.']}},
-    {id: 'kappreidar', color: 'var(--t-race)', av: 3, en: ['Horse Race', 'The four aces race. Pick your horse'], is: ['Kappreiðar', 'Ásarnir fjórir keppa. Veldu þér hest'], tag: {en: 'Free', is: 'Ókeypis'},
-      back: {en: ['Pick a suit', 'The winners hand out penalties. Last place takes them.'], is: ['Veldu sort', 'Sigurvegararnir gefa refsingar. Síðasta sætið tekur þær.']}},
-    {id: 'blandad', color: null, av: 1, en: ['Mixed night', 'Party Cards, Never Have I Ever and Most Likely To in one deck'], is: ['Blandað kvöld', 'Partíspil, Aldrei hef ég og Líklegast til í einum bunka'],
-      tag: {en: 'Uses your packs', is: 'Notar pakkana þína'},
-      back: {en: ['Three games, one deck', 'Never the same game three cards running.'], is: ['Þrír leikir, einn bunki', 'Aldrei sami leikurinn þrjú spil í röð.']}},
+  const GAME = {
+    partySpil: {color: 'var(--t-party)', av: 2, en: 'Party Cards', is: 'Partíspil'},
+    aldreiHefEg: {color: 'var(--t-never)', av: 4, en: 'Never Have I Ever', is: 'Aldrei hef ég'},
+    liklegastTil: {color: 'var(--t-likely)', av: 5, en: 'Most Likely To', is: 'Líklegast til'},
+  };
+  // Avatar per seat, in the order names are typed.
+  const SEAT_AV = [2, 4, 7, 5, 6, 1, 3, 8, 9, 10, 11, 12];
+
+  let lang = 'en';
+  try { const s = localStorage.getItem('glens-lang'); if (s === 'is' || s === 'en') lang = s; else if ((navigator.language || '').startsWith('is')) lang = 'is'; } catch (e) {}
+
+  // ================= Hero: the phone that goes round =================
+  let CARDS = {
+    partySpil: [{t: 'groupVote', en: "Who takes longest to say goodbye when it's time to go home? Most votes takes a penalty.", is: 'Hver er lengst að kveðja þegar farið er heim? Sá sem fær flest atkvæði tekur refsingu.'},
+      {t: 'playerVsPlayer', en: '{{PLAYER1}} and {{PLAYER2}}: thumb war! Whoever gives way takes a penalty.', is: '{{PLAYER1}} og {{PLAYER2}}: puttastríð! Sá sem lætur undan tekur refsingu.'}],
+    aldreiHefEg: [{t: 'neverHaveIEver', en: 'Never have I ever dropped my phone in the toilet.', is: 'Aldrei hef ég misst símann í klósettið.'}],
+    liklegastTil: [{t: 'mostLikelyTo', en: 'Who is most likely to send a voice message longer than five minutes?', is: 'Hver myndi líklegast senda raddskilaboð sem eru lengri en fimm mínútur?'}],
+  };
+  fetch('assets/cards.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d) CARDS = d; }).catch(() => {});
+
+  const namesInput = $('names');
+  const names = () => {
+    const list = namesInput.value.split(/[,\n]/).map(s => s.trim()).filter(Boolean).slice(0, 12);
+    return list.length >= 2 ? list : T[lang].defaultNames.split(', ');
+  };
+  let filter = 'all';
+  let turn = 0;
+  let current = {g: 'partySpil', c: CARDS.partySpil[1], people: {}};
+  const recent = [];
+  const pick = () => {
+    const games = filter === 'all' ? Object.keys(CARDS) : [filter];
+    for (let i = 0; i < 25; i++) {
+      const g = games[rnd(games.length)];
+      const c = (CARDS[g] || [])[rnd((CARDS[g] || []).length)];
+      if (c && !recent.includes(c.en)) { recent.push(c.en); if (recent.length > 40) recent.shift(); return {g, c, people: {}}; }
+    }
+    return {g: games[0], c: CARDS[games[0]][0], people: {}};
+  };
+  // Fill the tokens with names from the group; the reader is {{PLAYER}} when there is one.
+  const fill = () => {
+    const list = names();
+    const reader = list[turn % list.length];
+    const others = shuffle(list.filter(n => n !== reader));
+    const p = current.people;
+    const used = [];
+    const html = esc(current.c[lang] || current.c.en).replace(/\{\{(PLAYER1|PLAYER2|PLAYER|LEFT_PLAYER|RIGHT_PLAYER)\}\}/g, (m, tok) => {
+      if (!p[tok] || !list.includes(p[tok])) {
+        if (tok === 'PLAYER' || tok === 'PLAYER1') p[tok] = reader;
+        else if (tok === 'LEFT_PLAYER') p[tok] = list[(turn + 1) % list.length];
+        else if (tok === 'RIGHT_PLAYER') p[tok] = list[(turn - 1 + list.length) % list.length];
+        else p[tok] = others.find(n => !Object.values(p).includes(n)) || others[0];
+      }
+      if (!used.includes(p[tok])) used.push(p[tok]);
+      return `<b>${esc(p[tok])}</b>`;
+    }).replace(/\{\{ALL\}\}/g, lang === 'is' ? 'Allir' : 'Everyone');
+    return {html, used};
+  };
+  const drawRing = used => {
+    const list = names();
+    $('ring').innerHTML = list.map((n, i) => {
+      const cls = ['seatbtn', i === turn % list.length ? 'turn' : '', used.includes(n) ? 'named' : ''].join(' ');
+      const bg = used.includes(n) ? GAME[current.g].color : 'var(--raised)';
+      return `<span class="${cls}"><span class="av" style="background:${bg}"><img src="${av(SEAT_AV[i % 12])}" alt=""></span><span class="nm">${esc(n)}</span></span>`;
+    }).join('');
+    $('turnline').innerHTML = T[lang].turn(esc(list[turn % list.length]));
+    // The phone leans towards whoever holds it.
+    const mid = (list.length - 1) / 2;
+    const k = (turn % list.length) - mid;
+    $('phone').style.transform = reduced() ? '' : `translateX(${k * 6}px) rotate(${k * 1.6}deg)`;
+  };
+  const renderCard = () => {
+    const {html, used} = fill();
+    const g = GAME[current.g];
+    const list = names();
+    $('card').style.background = g.color;
+    $('c-type').textContent = TYPE[lang][current.c.t] || '';
+    $('c-game').textContent = g[lang];
+    $('c-text').innerHTML = html;
+    $('c-rule').textContent = T[lang].rule;
+    $('c-faces').innerHTML = used.length
+      ? used.slice(0, 2).map(n => `<span class="face"><img src="${av(SEAT_AV[list.indexOf(n) % 12])}" alt=""></span>`).join('')
+      : `<span class="face"><img src="${av(g.av)}" alt=""></span>`;
+    drawRing(used);
+  };
+  const nextCard = (advance = true) => {
+    if (advance) turn = (turn + 1) % names().length;
+    current = pick();
+    renderCard();
+    const card = $('card');
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+  };
+  $('phone').addEventListener('click', () => nextCard(true));
+  document.querySelectorAll('.controls .chip').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.g;
+    document.querySelectorAll('.controls .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    nextCard(false);
+  }));
+  namesInput.addEventListener('input', () => { turn = turn % names().length; renderCard(); if (tab === 'imp') drawPanel(); });
+
+  // ================= Arcade =================
+  const TABS = [
+    {id: 'imp', color: 'var(--t-impostor)', av: 7, name: 'imp_t'},
+    {id: 'who', color: 'var(--t-who)', av: 6, name: 'who_t'},
+    {id: 'boat', color: 'var(--t-boat)', av: 8, name: 'boat_t'},
+    {id: 'race', color: 'var(--t-race)', av: 3, name: 'race_t'},
   ];
+  let tab = 'imp';
+  const drawTabs = () => {
+    $('tabs').innerHTML = '';
+    TABS.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tab'; b.id = `tab-${t.id}`; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(t.id === tab));
+      if (t.id === tab) b.style.background = t.color;
+      b.innerHTML = `<span class="tn">${esc(T[lang][t.name])}</span><img src="${av(t.av)}" alt="">`;
+      b.addEventListener('click', () => { stopTimers(); tab = t.id; drawTabs(); drawPanel(); });
+      $('tabs').appendChild(b);
+    });
+  };
+  const panel = $('panel');
+  const intro = (title, how) => `<div><h3>${esc(T[lang][title])}</h3><p class="how">${esc(T[lang][how])}</p></div>`;
+  let timers = [];
+  const stopTimers = () => { timers.forEach(clearInterval); timers.forEach(clearTimeout); timers = []; };
+
+  // ---- Impostor ----
+  const WORDS = {
+    en: [['Beach', 'towel'], ['Airport', 'passport'], ['Volcano', 'ash'], ['Fridge', 'leftovers'], ['Ice rink', 'mittens'], ['Elephant', 'peanuts'], ['Keys', 'pocket'], ['Cinema', 'darkness']],
+    is: [['Strönd', 'handklæði'], ['Flugvöllur', 'vegabréf'], ['Eldfjall', 'aska'], ['Ísskápur', 'afgangar'], ['Skautasvell', 'vettlingar'], ['Fíll', 'hnetur'], ['Lyklar', 'vasi'], ['Bíó', 'myrkur']],
+  };
+  let impRound = {w: 0, imp: 2};
+  const drawImp = () => {
+    const list = names();
+    const [word, hint] = WORDS[lang][impRound.w];
+    panel.innerHTML = `${intro('imp_t', 'imp_how')}<div class="stage"><div class="imp" id="imp"></div>
+      <p class="status">${esc(T[lang].imp_status)}</p><div class="btnrow"><button class="btn btn-dark" type="button" id="redeal">${esc(T[lang].redeal)}</button></div></div>`;
+    [0, 1, 2, 3].forEach(i => {
+      const isImp = i === impRound.imp;
+      const d = document.createElement('div'); d.className = 'iseat';
+      d.innerHTML = `<span class="av"><img src="${av(SEAT_AV[i])}" alt=""></span><span class="nm">${esc(list[i] || '')}</span>`;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.id = `secret-${i}`; btn.className = 'secret';
+      const closed = `<span class="q">?</span><span class="small">${esc(T[lang].look)}</span>`;
+      btn.innerHTML = closed;
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        btn.classList.toggle('is-imp', open && isImp);
+        btn.innerHTML = !open ? closed : isImp
+          ? `<span class="big">${esc(T[lang].youImp)}</span><span class="small">${esc(T[lang].hint)}: ${esc(hint)}</span>`
+          : `<span class="small">${esc(T[lang].word)}</span><span class="big">${esc(word)}</span>`;
+      });
+      d.appendChild(btn);
+      $('imp').appendChild(d);
+    });
+    $('redeal').addEventListener('click', () => {
+      let w; do { w = rnd(WORDS.en.length); } while (w === impRound.w);
+      impRound = {w, imp: rnd(4)}; drawImp();
+    });
+  };
+
+  // ---- Who am I ----
+  const WHO = {
+    en: [['Sherlock Holmes', 'Detective from books'], ['Dracula', 'Vampire'], ['Robin Hood', 'Outlaw from English legend'], ['Pinocchio', 'From fairy tales'],
+      ['Snow White', 'From fairy tales'], ['Cinderella', 'From fairy tales'], ['Alice in Wonderland', 'From Alice in Wonderland'], ['Tarzan', 'Raised in the jungle']],
+    is: [['Sherlock Holmes', 'Spæjari úr bókum'], ['Drakúla', 'Vampíra'], ['Hrói höttur', 'Útlagi úr enskum sögnum'], ['Gosi', 'Úr ævintýrum'],
+      ['Mjallhvít', 'Úr ævintýrum'], ['Öskubuska', 'Úr ævintýrum'], ['Lísa í Undralandi', 'Úr Lísu í Undralandi'], ['Tarsan', 'Alinn upp í frumskóginum']],
+  };
+  let who = {order: [], i: 0, score: 0, left: 30, running: false, done: false};
+  const drawWho = () => {
+    const [n, r] = who.order.length ? WHO[lang][who.order[who.i % who.order.length]] : WHO[lang][0];
+    const status = who.done ? T[lang].who_done(who.score) : who.running ? T[lang].who_score(who.score) : T[lang].who_ready;
+    panel.innerHTML = `${intro('who_t', 'who_how')}<div class="stage">
+      <span class="clock" id="clock">0:${String(who.left).padStart(2, '0')}</span>
+      <div class="forehead"><div class="fphone"><div class="s" id="fs"><span class="n">${esc(who.running || who.done ? n : '?')}</span><span class="r">${esc(who.running || who.done ? r : '')}</span></div></div>
+        <img src="${av(SEAT_AV[turn % 12])}" alt=""></div>
+      <p class="status" id="wstatus">${esc(status)}</p>
+      <div class="btnrow">${who.running
+        ? `<button class="btn btn-dark" type="button" id="w-ok">${esc(T[lang].ok)}</button><button class="btn btn-line" type="button" id="w-pass">${esc(T[lang].pass)}</button>`
+        : `<button class="btn btn-dark" type="button" id="w-start">${esc(who.done ? T[lang].again : T[lang].start)}</button>`}</div></div>`;
+    if (who.running) {
+      const step = cls => {
+        if (cls === 'flash-ok') who.score++;
+        const s = $('fs'); s.classList.add(cls);
+        timers.push(setTimeout(() => { who.i++; drawWho(); }, reduced() ? 0 : 260));
+      };
+      $('w-ok').addEventListener('click', () => step('flash-ok'));
+      $('w-pass').addEventListener('click', () => step('flash-pass'));
+    } else {
+      $('w-start').addEventListener('click', () => {
+        stopTimers();
+        who = {order: shuffle([...WHO.en.keys()]), i: 0, score: 0, left: 30, running: true, done: false};
+        timers.push(setInterval(() => {
+          who.left--;
+          if (who.left <= 0) { stopTimers(); who.running = false; who.done = true; who.left = 0; drawWho(); return; }
+          const c = $('clock'); if (c) c.textContent = `0:${String(who.left).padStart(2, '0')}`;
+        }, 1000));
+        drawWho();
+      });
+    }
+  };
+
+  // ---- The Boat ----
+  const SUITS = [{s: '♠', red: false}, {s: '♥', red: true}, {s: '♦', red: true}, {s: '♣', red: false}];
+  const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+  const newDeck = () => shuffle(SUITS.flatMap((su, si) => RANKS.map((r, ri) => ({r, v: ri + 2, si, red: su.red}))));
+  const pcHTML = (c, flip) => c
+    ? `<span class="pc ${c.red ? 'red' : ''} ${flip ? 'flip' : ''}"><span class="c">${c.r}</span><span class="m">${SUITS[c.si].s}</span></span>`
+    : '<span class="pc back">G</span>';
+  let boat = {deck: newDeck(), cards: [], marks: [], pen: 0, note: ''};
+  const QUESTIONS = [
+    {q: 'q1', opts: [['red', c => c.red], ['black', c => !c.red]]},
+    {q: 'q2', opts: [['higher', (c, h) => c.v > h[0].v], ['lower', (c, h) => c.v < h[0].v]], same: (c, h) => c.v === h[0].v},
+    {q: 'q3', opts: [['inside', (c, h) => c.v > Math.min(h[0].v, h[1].v) && c.v < Math.max(h[0].v, h[1].v)], ['outside', (c, h) => c.v < Math.min(h[0].v, h[1].v) || c.v > Math.max(h[0].v, h[1].v)]],
+      same: (c, h) => c.v === h[0].v || c.v === h[1].v},
+    {q: 'q4', opts: SUITS.map((su, si) => [su.s, c => c.si === si])},
+  ];
+  const drawBoat = (flipLast = false) => {
+    const step = boat.cards.length;
+    const q = QUESTIONS[step];
+    const slots = [0, 1, 2, 3].map(i => `<span class="slot"><span class="lbl">${i + 1}</span>${pcHTML(boat.cards[i], flipLast && i === step - 1)}<span class="mark">${esc(boat.marks[i] || '')}</span></span>`).join('');
+    const opts = q ? q.opts.map(([k], i) => `<button class="btn ${i % 2 ? 'btn-line' : 'btn-dark'}" type="button" data-o="${i}">${esc(T[lang][k] || k)}</button>`).join('')
+      : `<button class="btn btn-dark" type="button" id="b-new">${esc(T[lang].newround)}</button>`;
+    panel.innerHTML = `${intro('boat_t', 'boat_how')}<div class="stage">
+      <span class="tally">${esc(T[lang].penalties(boat.pen))}</span>
+      <div class="boatrow">${slots}</div>
+      <p class="status">${esc(boat.note || (q ? T[lang][q.q] : T[lang].boat_done(boat.pen)))}</p>
+      <div class="btnrow">${opts}</div></div>`;
+    if (q) {
+      panel.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {
+        if (boat.deck.length < 8) boat.deck = newDeck();
+        let c = boat.deck.pop();
+        let redrawn = false;
+        while (q.same && q.same(c, boat.cards)) { c = boat.deck.pop(); redrawn = true; }
+        const ok = q.opts[+b.dataset.o][1](c, boat.cards);
+        boat.cards.push(c);
+        boat.marks.push(ok ? T[lang].right : '+1');
+        if (!ok) boat.pen++;
+        const nq = QUESTIONS[boat.cards.length];
+        boat.note = (redrawn ? T[lang].same + ' ' : '') + (ok ? T[lang].right : T[lang].wrong) + (nq ? '. ' + T[lang][nq.q] : '');
+        if (!nq) boat.note = (redrawn ? T[lang].same + ' ' : '') + T[lang].boat_done(boat.pen);
+        drawBoat(true);
+      }));
+    } else {
+      $('b-new').addEventListener('click', () => { boat = {deck: newDeck(), cards: [], marks: [], pen: 0, note: ''}; drawBoat(); });
+    }
+  };
+
+  // ---- Horse race ----
+  const STEPS = 7;
+  let race = {mine: null, pos: [0, 0, 0, 0], order: [], last: null, running: false, done: false};
+  const drawRace = () => {
+    const lanes = [0, 1, 2, 3].map(i => {
+      const left = `calc(${(race.pos[i] / (STEPS + 1)) * 100}% + 6px)`;
+      return `<div class="lane ${race.mine === i ? 'mine' : ''}">${'<i></i>'.repeat(STEPS + 1)}
+        <span class="pc ${SUITS[i].red ? 'red' : ''}" style="left:${left}"><span class="c">A</span><span class="m">${SUITS[i].s}</span></span></div>`;
+    }).join('');
+    let status = T[lang].race_ready;
+    if (race.done) {
+      const p = race.order.indexOf(race.mine);
+      status = p === 0 ? T[lang].won : p === 3 ? T[lang].last : T[lang].mid(T[lang].place[p]);
+    }
+    panel.innerHTML = `${intro('race_t', 'race_how')}<div class="stage">
+      <div class="track">${lanes}</div>
+      <div class="drawn">${race.last ? pcHTML(race.last, true) : ''}<div class="picks" role="group" aria-label="${esc(T[lang].pickhorse)}">
+        ${SUITS.map((su, i) => `<button type="button" class="pick ${su.red ? 'red' : ''}" data-h="${i}" aria-pressed="${race.mine === i}" ${race.running ? 'disabled' : ''}>${su.s}</button>`).join('')}</div></div>
+      <p class="status">${esc(race.running ? '' : status)}</p>
+      <div class="btnrow"><button class="btn btn-dark" type="button" id="r-run" ${race.mine === null || race.running ? 'disabled' : ''}>${esc(T[lang].run)}</button></div></div>`;
+    panel.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => {
+      race = {mine: +b.dataset.h, pos: [0, 0, 0, 0], order: [], last: null, running: false, done: false}; drawRace();
+    }));
+    $('r-run').addEventListener('click', () => {
+      race = {...race, pos: [0, 0, 0, 0], order: [], last: null, running: true, done: false};
+      let deck = shuffle(SUITS.flatMap((su, si) => RANKS.slice(0, 12).map((r, ri) => ({r, v: ri + 2, si, red: su.red}))));
+      const tick = () => {
+        if (!deck.length) deck = shuffle(SUITS.flatMap((su, si) => RANKS.slice(0, 12).map((r, ri) => ({r, v: ri + 2, si, red: su.red}))));
+        let c = deck.pop();
+        let guard = 0;
+        while (race.order.includes(c.si) && guard++ < 60) { if (!deck.length) break; c = deck.pop(); }
+        race.last = c;
+        if (!race.order.includes(c.si)) {
+          race.pos[c.si] = Math.min(STEPS, race.pos[c.si] + 1);
+          if (race.pos[c.si] === STEPS) race.order.push(c.si);
+        }
+        if (race.order.length === 3) { race.order.push([0, 1, 2, 3].find(i => !race.order.includes(i))); race.running = false; race.done = true; stopTimers(); }
+        drawRace();
+      };
+      timers.push(setInterval(tick, reduced() ? 120 : 420));
+      drawRace();
+    });
+  };
+
+  const drawPanel = () => {
+    const t = TABS.find(x => x.id === tab);
+    panel.style.background = t.color;
+    panel.setAttribute('aria-labelledby', `tab-${t.id}`);
+    if (tab === 'imp') drawImp();
+    if (tab === 'who') drawWho();
+    if (tab === 'boat') drawBoat();
+    if (tab === 'race') drawRace();
+  };
+
+  // ================= Cast =================
   const CAST = {
     en: ['The one with headphones', 'The local', 'The competitive one', 'The flirt', 'The sleepy one', 'The know-it-all',
       'The instigator', 'The old soul', 'The photographer', 'The festival one', 'The curly one', 'The one who is always cold'],
@@ -422,99 +768,10 @@ footer a:hover { color: var(--fg); }
         'Á 400 myndir af kvöldinu.', 'Hefur farið á allar hátíðir.', 'Þarf aldrei húfu.', 'Er með trefilinn innandyra.'],
     },
   };
-  const GAME_COLOR = {partySpil: 'var(--t-party)', aldreiHefEg: 'var(--t-never)', liklegastTil: 'var(--t-likely)'};
-  const av = n => `assets/avatar_${String(n).padStart(2, '0')}.png`;
-  const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
-
-  let lang = 'en';
-  try { const s = localStorage.getItem('glens-lang'); if (s === 'is' || s === 'en') lang = s; else if ((navigator.language || '').startsWith('is')) lang = 'is'; } catch (e) {}
-
-  // A small built-in deck; the full one (real cards from the free packs) loads from assets/cards.json.
-  let CARDS = {
-    partySpil: [{t: 'groupVote', en: "Who takes longest to say goodbye when it's time to go home? Most votes takes a penalty.", is: 'Hver er lengst að kveðja þegar farið er heim? Sá sem fær flest atkvæði tekur refsingu.'},
-      {t: 'playerVsPlayer', en: '{{PLAYER1}} and {{PLAYER2}}: thumb war! Whoever gives way takes a penalty.', is: '{{PLAYER1}} og {{PLAYER2}}: puttastríð! Sá sem lætur undan tekur refsingu.'}],
-    aldreiHefEg: [{t: 'neverHaveIEver', en: 'Never have I ever dropped my phone in the toilet.', is: 'Aldrei hef ég misst símann í klósettið.'}],
-    liklegastTil: [{t: 'mostLikelyTo', en: 'Who is most likely to send a voice message longer than five minutes?', is: 'Hver myndi líklegast senda raddskilaboð sem eru lengri en fimm mínútur?'}],
-  };
-  fetch('assets/cards.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d) CARDS = d; }).catch(() => {});
-
-  // ---------- Names ----------
-  const namesInput = document.getElementById('names');
-  const names = () => {
-    const list = namesInput.value.split(/[,\n]/).map(s => s.trim()).filter(Boolean).slice(0, 10);
-    return list.length >= 2 ? list : T[lang].defaultNames.split(', ');
-  };
-  const avatarFor = name => { const i = names().indexOf(name); return (i < 0 ? 0 : i) % 12 + 1; };
-
-  // ---------- Deck ----------
-  const card = document.getElementById('card');
-  let filter = 'all';
-  let current = {g: 'partySpil', c: CARDS.partySpil[0], people: null};
-  const recent = [];
-  const pick = () => {
-    const games = filter === 'all' ? Object.keys(CARDS) : [filter];
-    for (let tries = 0; tries < 25; tries++) {
-      const g = games[Math.floor(Math.random() * games.length)];
-      const list = CARDS[g] || [];
-      const c = list[Math.floor(Math.random() * list.length)];
-      if (c && !recent.includes(c.en)) { recent.push(c.en); if (recent.length > 30) recent.shift(); return {g, c, people: null}; }
-    }
-    return {g: games[0], c: CARDS[games[0]][0], people: null};
-  };
-  const fill = (text, cur) => {
-    const pool = [...names()].sort(() => Math.random() - 0.5);
-    cur.people = cur.people || {};
-    const used = [];
-    let k = 0;
-    const html = esc(text).replace(/\{\{(PLAYER1|PLAYER2|PLAYER|LEFT_PLAYER|RIGHT_PLAYER)\}\}/g, (m, tok) => {
-      if (!cur.people[tok] || !names().includes(cur.people[tok])) {
-        let n; do { n = pool[k++ % pool.length]; } while (Object.values(cur.people).includes(n) && k < pool.length * 2);
-        cur.people[tok] = n;
-      }
-      if (!used.includes(cur.people[tok])) used.push(cur.people[tok]);
-      return `<b>${esc(cur.people[tok])}</b>`;
-    }).replace(/\{\{ALL\}\}/g, lang === 'is' ? 'Allir' : 'Everyone');
-    return {html, used};
-  };
-  const render = () => {
-    const {g, c} = current;
-    const game = GAMES.find(x => x.id === g);
-    const {html, used} = fill(c[lang] || c.en, current);
-    card.style.background = GAME_COLOR[g];
-    document.getElementById('c-type').textContent = TYPE[lang][c.t] || '';
-    document.getElementById('c-game').textContent = game[lang][0];
-    document.getElementById('c-text').innerHTML = html;
-    document.getElementById('c-rule').textContent = T[lang].rule;
-    document.getElementById('c-faces').innerHTML = used.length
-      ? used.slice(0, 2).map(n => `<span class="face"><img src="${av(avatarFor(n))}" alt=""></span>`).join('')
-      : `<span class="face"><img src="${av(game.av)}" alt=""></span>`;
-    const others = Object.values(GAME_COLOR).filter(x => x !== GAME_COLOR[g]);
-    document.getElementById('u1').style.background = others[0];
-    document.getElementById('u2').style.background = others[1];
-  };
-  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const next = () => {
-    card.classList.remove('in'); card.classList.add('out');
-    setTimeout(() => {
-      current = pick(); render();
-      card.classList.remove('out'); void card.offsetWidth; card.classList.add('in');
-    }, reduced() ? 0 : 280);
-  };
-  document.getElementById('deck').addEventListener('click', next);
-  document.querySelectorAll('.deck-controls .chip').forEach(b => b.addEventListener('click', () => {
-    filter = b.dataset.g;
-    document.querySelectorAll('.deck-controls .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    next();
-  }));
-  namesInput.addEventListener('input', () => { render(); drawImp(); });
-
-  // ---------- Cast ----------
-  const castRow = document.getElementById('cast-row');
-  const caption = document.getElementById('cast-caption');
-  let castSel = 2;
+  let castSel = 5;
   const drawCaption = () => {
-    caption.innerHTML = `${esc(CAST[lang][castSel - 1])}. <span>${esc(CAST.line[lang][castSel - 1])}</span>`;
-    castRow.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-label', CAST[lang][j]));
+    $('cast-caption').innerHTML = `${esc(CAST[lang][castSel - 1])}. <span>${esc(CAST.line[lang][castSel - 1])}</span>`;
+    $('cast-row').querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-label', CAST[lang][j]));
   };
   for (let i = 1; i <= 12; i++) {
     const b = document.createElement('button');
@@ -522,89 +779,30 @@ footer a:hover { color: var(--fg); }
     b.innerHTML = `<img src="${av(i)}" alt="">`;
     b.addEventListener('click', () => {
       castSel = i;
-      castRow.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', String(j + 1 === i)));
+      $('cast-row').querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', String(j + 1 === i)));
       b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
       drawCaption();
     });
-    castRow.appendChild(b);
+    $('cast-row').appendChild(b);
   }
+  $('lineup').innerHTML = [2, 7, 4, 6, 3, 8, 5].map(n => `<img src="${av(n)}" alt="">`).join('');
 
-  // ---------- Tiles ----------
-  const tiles = document.getElementById('tiles');
-  const drawTiles = () => {
-    tiles.innerHTML = '';
-    GAMES.forEach(g => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.id = `tile-${g.id}`; b.className = 'tile' + (g.color ? '' : ' mixed'); b.setAttribute('aria-pressed', 'false');
-      if (g.color) b.style.background = g.color;
-      const sq = g.color ? '' : '<span class="squares"><i style="background:var(--t-party)"></i><i style="background:var(--t-never)"></i><i style="background:var(--t-likely)"></i></span>';
-      b.innerHTML = `${sq}<h3>${esc(g[lang][0])}</h3><span class="sub">${esc(g[lang][1])}</span><span class="tag">${esc(g.tag[lang])}</span>`
-        + `<img class="who" src="${av(g.av)}" alt="">`
-        + `<span class="back"><span class="k">${esc(g.back[lang][0])}</span><span class="v">${esc(g.back[lang][1])}</span></span>`;
-      b.addEventListener('click', () => {
-        const open = b.getAttribute('aria-pressed') === 'true';
-        tiles.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', 'false'));
-        b.setAttribute('aria-pressed', String(!open));
-      });
-      tiles.appendChild(b);
-    });
-  };
-
-  // ---------- Impostor ----------
-  const WORDS = {
-    en: [['Beach', 'towel'], ['Airport', 'passport'], ['Volcano', 'ash'], ['Fridge', 'leftovers'], ['Ice rink', 'mittens'], ['Elephant', 'peanuts'], ['Keys', 'pocket'], ['Cinema', 'darkness']],
-    is: [['Strönd', 'handklæði'], ['Flugvöllur', 'vegabréf'], ['Eldfjall', 'aska'], ['Ísskápur', 'afgangar'], ['Skautasvell', 'vettlingar'], ['Fíll', 'hnetur'], ['Lyklar', 'vasi'], ['Bíó', 'myrkur']],
-  };
-  const SEATS = [{av: 1, c: 'var(--t-party)'}, {av: 9, c: 'var(--t-never)'}, {av: 11, c: 'var(--t-likely)'}, {av: 12, c: 'var(--t-who)'}];
-  let round = {w: 0, imp: 2};
-  const imp = document.getElementById('imp');
-  const drawImp = () => {
-    const list = names();
-    const [word, hint] = WORDS[lang][round.w];
-    imp.innerHTML = '';
-    SEATS.forEach((s, i) => {
-      const nm = list[i] || T[lang].defaultNames.split(', ')[i];
-      const isImp = i === round.imp;
-      const d = document.createElement('div'); d.className = 'seat';
-      d.innerHTML = `<div class="avatar" style="background:${s.c}"><img src="${av(s.av)}" alt=""></div><span class="nm">${esc(nm)}</span>`;
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.id = `secret-${i}`; btn.className = 'secret';
-      const closed = `<span class="small">${esc(T[lang].seeWord)}</span>`;
-      btn.innerHTML = closed;
-      btn.addEventListener('click', () => {
-        const open = btn.classList.toggle('open');
-        btn.classList.toggle('is-imp', open && isImp);
-        btn.innerHTML = !open ? closed : isImp
-          ? `<span class="big">${esc(T[lang].youImp)}</span><span class="small">${esc(T[lang].hint)}: ${esc(hint)}</span>`
-          : `<span class="small">${esc(T[lang].word)}</span><span class="big">${esc(word)}</span>`;
-      });
-      d.appendChild(btn);
-      imp.appendChild(d);
-    });
-  };
-  document.getElementById('redeal').addEventListener('click', () => {
-    let w; do { w = Math.floor(Math.random() * WORDS.en.length); } while (w === round.w);
-    round = {w, imp: Math.floor(Math.random() * 4)};
-    drawImp();
-  });
-
-  // ---------- Closing lineup ----------
-  document.getElementById('lineup').innerHTML = [2, 7, 4, 6, 3, 8, 5].map(n => `<img src="${av(n)}" alt="">`).join('');
-
-  // ---------- Language ----------
+  // ================= Language =================
   const apply = () => {
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-t]').forEach(el => { const v = T[lang][el.dataset.t]; if (v) el.innerHTML = v; });
+    document.querySelectorAll('[data-t]').forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    document.getElementById('deck').setAttribute('aria-label', T[lang].deckLabel);
     const v = namesInput.value.trim();
     if (v === T.en.defaultNames || v === T.is.defaultNames) namesInput.value = T[lang].defaultNames;
-    current.people = null;
-    render(); drawCaption(); drawTiles(); drawImp();
+    current.people = {};
+    renderCard(); drawCaption(); drawTabs(); drawPanel();
   };
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang;
     try { localStorage.setItem('glens-lang', lang); } catch (e) {}
+    stopTimers();
+    if (who.running) { who.running = false; who.left = 30; }
+    if (race.running) { race.running = false; }
     apply();
   }));
   apply();
