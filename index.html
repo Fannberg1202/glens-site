@@ -398,7 +398,11 @@ footer a:hover { color: var(--fg); }
 
 <script>
 (() => {
-  const STORE = 'https://apps.apple.com/app/apple-store/id6827325821?pt=129685848&ct=website&mt=8';
+  // Links from ads/social carry ?lang=is|en and ?ct=<campaign>: the page opens in that language and the App Store
+  // button keeps the campaign token, so App Store Connect still shows which ad an install came from.
+  const params = new URLSearchParams(location.search);
+  const ct = (params.get('ct') || 'website').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || 'website';
+  const STORE = `https://apps.apple.com/app/apple-store/id6827325821?pt=129685848&ct=${ct}&mt=8`;
   document.querySelectorAll('a.store').forEach(a => { a.href = STORE; a.target = '_blank'; a.rel = 'noopener'; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
@@ -494,7 +498,9 @@ footer a:hover { color: var(--fg); }
   const SEAT_AV = [2, 4, 7, 5, 6, 1, 3, 8, 9, 10, 11, 12];
 
   let lang = 'en';
+  const urlLang = params.get('lang');
   try { const s = localStorage.getItem('glens-lang'); if (s === 'is' || s === 'en') lang = s; else if ((navigator.language || '').startsWith('is')) lang = 'is'; } catch (e) {}
+  if (urlLang === 'is' || urlLang === 'en') lang = urlLang;   // a link's language wins
 
   // ================= Hero: the phone that goes round =================
   let CARDS = {
